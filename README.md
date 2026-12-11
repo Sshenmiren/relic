@@ -32,6 +32,6 @@ pip install -r requirements.txt pytest
 cd core && python -m pytest -q tests
 ```
 
-Sandbox: put your own data in `sandbox/data/` (see its README), then `sandbox/start.bat`. Windows exe: tag `v*` and GitHub Actions builds `RELIC-Sandbox-win64.zip`.
+Sandbox: put your own data in `sandbox/data/` (see its README), then `sandbox/start.bat`. Windows exe: grab `RELIC-Sandbox-win64.zip` from Releases (built by GitHub Actions on every sandbox change).
 
 > **Bring your own ghosts.** No data ships with this repo. Chat logs, databases, claims and keys are git-ignored.
