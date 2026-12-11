@@ -1,0 +1,17 @@
+[
+  {
+    "id": "N1",
+    "window_from": "2026-08-25T07:41",
+    "window_to": "2026-08-29T08:46",
+    "event": "（没聊天记录、你口述的事件）",
+    "actors": [
+      "H",
+      "P"
+    ],
+    "source": "user_recollection",
+    "confidence": 0.6,
+    "known_at": "2026-12-03T05:19:38Z",
+    "audience": "",
+    "corroboration": ""
+  }
+]

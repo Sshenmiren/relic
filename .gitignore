@@ -1,0 +1,25 @@
+# ---- 私有数据：一律不进仓库 ----
+*.db
+*.sqlite
+*.jsonl
+keys.env
+.env
+sandbox/data/*
+!sandbox/data/README.md
+!sandbox/data/config.example/
+!sandbox/data/m1_scripts/
+sandbox/data/personas/*
+kb/config/
+core/cases/*
+!core/cases/README.md
+runs/
+out/
+annotations/
+# ---- 构建/缓存 ----
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+dist/
+*.spec.bak

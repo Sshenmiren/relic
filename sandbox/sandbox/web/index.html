@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隔离推演</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1d1d1b;--mute:#76756f;--line:#e2e1dc;--me:#d9ecff;--her:#fff;--new:#f4b400;--acc:#2b6cb0;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#20201e;--ink:#ecebe6;--mute:#9b9a93;--line:#34332f;--me:#1f3a56;--her:#2a2a27;--acc:#6aa8e8}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:15px}.clock{color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:12px 16px;height:calc(100vh - 52px)}
+@media (max-width:900px){main{grid-template-columns:1fr;height:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;min-height:0}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:4px}
+.m{max-width:78%;padding:5px 9px;border-radius:9px;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.m.me{align-self:flex-end;background:var(--me)}.m.her{align-self:flex-start;background:var(--her)}
+.m.new{border-left:3px solid var(--new)}.t{font-size:11px;color:var(--mute)}
+.cut{align-self:center;font-size:12px;color:var(--mute);border-top:1px dashed var(--line);width:100%;text-align:center;padding-top:4px;margin:6px 0}
+textarea,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+textarea{width:100%;resize:vertical;min-height:54px}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 10px;cursor:pointer}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#side{overflow:auto}h3{margin:10px 0 6px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}td{padding:2px 4px;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:var(--acc);border-radius:4px}.mute{color:var(--mute);font-size:12px}
+.ex{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0}.ex b{white-space:pre-wrap}
+.err{color:var(--bad);white-space:pre-wrap}pre{white-space:pre-wrap;font-size:12px;max-height:50vh;overflow:auto;background:var(--bg);padding:8px;border-radius:7px}
+#start{max-width:620px;margin:40px auto}
+</style>
+</head>
+<body>
+<header><b>隔离推演</b><span class="clock" id="clock"></span><span style="flex:1"></span>
+<select id="backend"><option value="claude">Claude</option><option value="deepseek">DeepSeek</option><option value="openai">OpenAI 兼容</option><option value="echo">离线测试</option></select>
+<button id="resetBtn" title="结束本局，所有新增内容丢弃">结束本局</button></header>
+
+<div id="start" class="card" hidden>
+  <h3>选截止时刻 T</h3>
+  <div class="mute" id="range"></div>
+  <p class="mute">模型只能看到 T 之前的聊天，和 T 之前就能知道的知识库条目。时间按她那边（香港）填。会自动吸到 T 之前最近一个“你刚说完、在等她回”的时刻。</p>
+  <div class="row"><input id="cutoff" placeholder="2026-09-01 22:30" style="width:200px">
+  <label><input type="checkbox" id="narr"> 加上我口述的背景（没有聊天证据）</label></div>
+  <div class="row"><select id="mode"><option value="auto">画像模式（有 T 之前的人物小传就用）</option><option value="plain">普通预测器</option><option value="native">原生对话（把之前的聊天直接当成对话记录喂给模型）</option></select>
+  <span id="nativeOpts" hidden>带最近 <select id="nativeN"><option>40</option><option selected>200</option><option>1000</option><option>3000</option></select> 条
+  <label><input type="checkbox" id="nativeAct"> 让模型自己选：回消息 / 点 ❤ / 晚点回 / 不回</label></span></div>
+  <p class="mute" id="nativeNote" hidden>原生对话：你是 user，她是 assistant，模型以为之前她那些消息都是“自己”发的，接着往下回。小传和知识库作为只有它看得到的背景放进去。回测结论：这种格式写出来的话<b>读起来最像她</b>（短、繁体普通话、会连发），但<b>意思猜中的程度没赢</b>打包格式；判官仍然 99% 认得出是模型写的。条数上，200 条最好，再往上加没有更好。它不会估“不回”的概率，回不回、多久回照旧看左边统计模型。每次点预测抽 3 次，看看它有多飘。</p>
+  <p class="mute">画像模式：模型先读一份 T 之前写好的“人物小传”，代入她来回。回测里它比普通预测器更准。现在只有一版小传（用 7/22 之前的资料写的），T 早于 7/22 会自动退回普通预测器。</p>
+  <div class="row"><button class="p" id="go">开一局</button><span id="startErr" class="err"></span></div>
+</div>
+
+<main id="app" hidden>
+  <section class="card">
+    <div id="chat"></div>
+    <textarea id="msg" placeholder="以你的身份发消息。一行一条，Ctrl+Enter 发送"></textarea>
+    <div class="row">
+      <button id="send">发送</button>
+      <button class="p" id="predict">她会怎么反应？</button>
+      <select id="waitSel"><option value="600">等 10 分钟</option><option value="3600">等 1 小时</option><option value="14400">等 4 小时</option><option value="43200">等 12 小时</option><option value="86400">等 1 天</option></select>
+      <button id="wait">时间快进</button>
+      <button id="undo">撤回上一条</button>
+    </div>
+  </section>
+  <section class="card" id="side">
+    <div id="pred"><p class="mute">发完消息点“她会怎么反应？”。每次预测都是一次全新的、独立的调用：模型只看这一刻打包的材料，不记得上一轮。</p></div>
+    <div class="row">
+      <button id="adv" disabled>按预测往下走</button>
+      <button id="advNo" disabled>假设她 24 小时没回</button>
+    </div>
+    <h3>手动指定她的回复</h3>
+    <div class="row"><input id="herTxt" placeholder="多条用 / 隔开" style="flex:1"><input id="herAfter" placeholder="几分钟后" style="width:90px"><button id="her">放进去</button></div>
+    <h3>透明度</h3>
+    <div class="row"><button id="pkt">看模型这一刻看到的全部材料</button><button id="real">看 T 之后真实发生了什么（只给你看）</button></div>
+    <div id="extra"></div>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const BK='sandbox.backend';
+try{const b=localStorage.getItem(BK);if(b)$('#backend').value=b}catch(e){}
+$('#backend').onchange=()=>{try{localStorage.setItem(BK,$('#backend').value)}catch(e){}};
+async function call(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j;
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function dur(s){if(s==null||s==='Infinity'||s>1e12)return '24小时内不回';s=+s;if(s<120)return s.toFixed(0)+'秒';if(s<3600)return (s/60).toFixed(0)+'分钟';if(s<86400)return (s/3600).toFixed(1)+'小时';return (s/86400).toFixed(1)+'天'}
+let S=null;
+function render(st){
+  S=st;
+  if(!st.started){$('#app').hidden=true;$('#start').hidden=false;return}
+  $('#start').hidden=true;$('#app').hidden=false;
+  const c=st.clock;
+  $('#clock').textContent=`她那边 ${c.her} ｜ 你那边 ${c.me} ｜ 截止 T = ${c.cutoff_her}（她的时间）${st.narratives?' ｜ 含口述':''} ｜ ${c.native?c.native+' ｜ ':''}${c.persona}`;
+  const ch=$('#chat');let h='',cut=false;
+  for(const m of st.chat){
+    if(m.new&&!cut){h+=`<div class="cut">—— 以下是本局推演（T 之后），关掉就没了 ——</div>`;cut=true}
+    h+=`<div class="m ${m.who==='我'?'me':'her'} ${m.new?'new':''}"><div class="t">${m.who} · 她的时间 ${m.t_her.slice(5)}</div>${esc(m.text)}</div>`;
+  }
+  if(!cut)h+=`<div class="cut">—— T：以上是真实记录，从这里开始推演 ——</div>`;
+  ch.innerHTML=h;ch.scrollTop=ch.scrollHeight;
+  renderPred(st.last_pred,st.clock);
+}
+function renderPred(p,c){
+  const fresh=p&&S&&Math.abs(new Date(c.utc).getTime()/1000-p.at)<1;
+  $('#adv').disabled=$('#advNo').disabled=!fresh;
+  if(!p){return}
+  const s=p.stat,L=p.llm;let h=`<h3>回不回、多久回 <span class="mute">（统计模型，只用 T 之前的数据）</span></h3>`;
+  h+=`<div>24 小时内回的概率 <b>${(s.p_reply_24h*100).toFixed(0)}%</b>；中位 ${dur(s.median_s)}，80% 区间 ${dur(s.p10_s)} ~ ${dur(s.p90_s)} <span class="mute">情境：${{hot:'正在聊',warm:'半小时到6小时没说话',cold:'很久没说话'}[s.cls]}</span></div><table>`;
+  for(const [k,v] of Object.entries(s.buckets)) h+=`<tr><td style="width:80px">${k}</td><td><div class="bar" style="width:${Math.max(1,v*100)}%"></div></td><td style="width:44px">${(v*100).toFixed(0)}%</td></tr>`;
+  h+=`</table>`;
+  if(!L){h+=`<p class="err">模型输出没解析成 JSON：</p><pre>${esc(p.raw||'')}</pre>`}
+  else{
+    h+=`<h3>回什么 <span class="mute">（${esc(p.usage.model)}，材料 ${p.packet_chars} 字${L.native?'，原生对话 '+p.native_turns+' 个回合，抽样 '+L.examples.length+' 次':''}）</span></h3>`;
+    if(L.reaction){h+=`<table>`;const nm={cold:'冷淡',deflect:'回避/敷衍',alt:'讨价还价/反问',accept:'正常接话',warm:'热情'};for(const [k,v] of Object.entries(L.reaction))h+=`<tr><td style="width:110px">${nm[k]||k}</td><td><div class="bar" style="width:${Math.max(1,v*100)}%"></div></td><td style="width:44px">${(v*100).toFixed(0)}%</td></tr>`;h+=`</table>`}
+    if(!L.native)h+=`<div class="mute">模型自己估的 24h 回复概率：${L.p_reply_24h!=null?(L.p_reply_24h*100).toFixed(0)+'%':'—'}（仅供对照，往下走用的是统计模型）；预计连发 ${L.n_msgs??'—'} 条</div>`;
+    (L.examples||[]).forEach((e,i)=>{h+=`<div class="ex"><b>${esc(e.text)}</b> <span class="mute">p≈${e.p}</span><div class="mute">${esc(e.why||'')}</div><button data-pick="${i}">就当她回了这条</button></div>`});
+    if(L.inner)h+=`<div class="mute">她看到消息时的第一反应（模型代入时的内心）：${esc(L.inner)}</div>`;
+    if(L.uncertainty)h+=`<div class="mute">最没把握：${esc(L.uncertainty)}</div>`;
+  }
+  $('#pred').innerHTML=h;
+  $('#pred').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>act(()=>call('/api/advance',{pick:+b.dataset.pick}).then(showAdv)));
+}
+function showAdv(r){render(r);const a=r.advance;$('#extra').innerHTML=`<p class="mute">${a.replied?`隔了 ${dur(a.waited_s)} 她回了。`:a.later?`过了 ${dur(a.waited_s)}，她还没回（她选了晚点再说）。可以再点一次预测。`:'24 小时过去，她没回。'}</p>`}
+async function act(fn){document.querySelectorAll('button').forEach(b=>b.disabled=true);try{const r=await fn();if(r&&r.started!==undefined&&!r.advance)render(r)}catch(e){$('#extra').innerHTML=`<p class="err">${esc(e.message)}</p>`}finally{document.querySelectorAll('button').forEach(b=>b.disabled=false);if(S)renderPred(S.last_pred,S.clock)}}
+const syncMode=()=>{const n=$('#mode').value==='native';$('#nativeOpts').hidden=$('#nativeNote').hidden=!n};$('#mode').onchange=syncMode;syncMode();
+$('#go').onclick=()=>act(async()=>{$('#startErr').textContent='';try{return await call('/api/start',{cutoff:$('#cutoff').value,narratives:$('#narr').checked,mode:$('#mode').value,native_n:+$('#nativeN').value,native_actions:$('#nativeAct').checked})}catch(e){$('#startErr').textContent=e.message}});
+$('#resetBtn').onclick=()=>act(()=>call('/api/reset')).then(()=>$('#extra').innerHTML='');
+const send=()=>act(async()=>{const t=$('#msg').value;$('#msg').value='';return call('/api/send',{text:t})});
+$('#send').onclick=send;$('#msg').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}};
+$('#predict').onclick=()=>act(async()=>{if($('#msg').value.trim()){await call('/api/send',{text:$('#msg').value});$('#msg').value=''}$('#pred').innerHTML='<p class="mute">在算……（大模型一般 10~60 秒）</p>';return call('/api/predict',{backend:$('#backend').value})});
+$('#wait').onclick=()=>act(()=>call('/api/wait',{seconds:+$('#waitSel').value}));
+$('#undo').onclick=()=>act(()=>call('/api/undo'));
+$('#adv').onclick=()=>act(()=>call('/api/advance',{}).then(showAdv));
+$('#advNo').onclick=()=>act(()=>call('/api/advance',{no_reply:true}).then(showAdv));
+$('#her').onclick=()=>act(()=>call('/api/her',{text:$('#herTxt').value,after_s:(+$('#herAfter').value||0)*60}).then(r=>{$('#herTxt').value='';return r}));
+$('#pkt').onclick=()=>act(async()=>{const r=await call('/api/packet');$('#extra').innerHTML=`<pre>${esc(r.packet)}</pre>`});
+$('#real').onclick=()=>act(async()=>{const r=await call('/api/reality');$('#extra').innerHTML='<h3>T 之后真实的前 15 条</h3>'+r.reality.map(m=>`<div class="m ${m.who==='我'?'me':'her'}"><div class="t">${m.who} · T 后 ${m.after}</div>${esc(m.text)}</div>`).join('')});
+(async()=>{const i=await call('/api/info');$('#range').textContent=`数据范围（她的时间）：${i.first} ~ ${i.last}`;let saved=null;try{saved=localStorage.getItem(BK)}catch(e){}if(!saved)$('#backend').value=i.default_backend;render(await call('/api/state'))})();
+</script>
+</body>
+</html>

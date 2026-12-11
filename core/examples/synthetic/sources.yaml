@@ -1,0 +1,10 @@
+- kind: direct
+  path: wechat_rain.csv
+  platform: wechat
+- kind: direct
+  path: instagram_rain
+  platform: instagram
+- export_tz: America/Los_Angeles
+  kind: third_party
+  path: wechat_laowang.txt
+  platform: wechat

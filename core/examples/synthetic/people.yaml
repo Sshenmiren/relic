@@ -1,0 +1,16 @@
+me:
+  names:
+  - Ming
+  - 阿明
+  tz: America/Los_Angeles
+others:
+- names:
+  - 老王
+  tz: America/Los_Angeles
+target:
+  aliases:
+  - 她
+  names:
+  - Rain
+  - 小雨
+  tz: Asia/Hong_Kong

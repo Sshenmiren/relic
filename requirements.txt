@@ -1,0 +1,6 @@
+# 全仓库依赖（沙盒单独用的话只装 sandbox/requirements.txt）
+pyyaml
+scipy
+tzdata
+anthropic>=0.70
+openai>=1.40

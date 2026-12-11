@@ -1,0 +1,16 @@
+{
+  "ig:instagramyonghu_000000000": {
+    "status": "dyad",
+    "who_is_X": "她的 IG",
+    "evidence": "",
+    "confidence": 0.9,
+    "confirmed": 1
+  },
+  "ig:instagramyonghu_111111111": {
+    "status": "spam",
+    "who_is_X": "广告号",
+    "evidence": "",
+    "confidence": 0.95,
+    "confirmed": 0
+  }
+}
