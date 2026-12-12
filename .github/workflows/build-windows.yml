@@ -1,0 +1,42 @@
+name: build-windows-exe
+# main 上 sandbox/ 有改动、推 v* 标签、或在 Actions 页手动点 Run，都会在 Windows 机器上打 exe 并发一个 Release。
+# 不带任何数据和 key：data/ 与 keys.env 由使用者自己放在 exe 旁边。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sandbox/**', '.github/workflows/build-windows.yml']
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pyinstaller pytest
+      - run: python -m pytest -q tests
+      - run: python -m PyInstaller --noconfirm relic_sandbox.spec
+      - name: 带上说明和模板
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse data/config.example dist/RELIC-Sandbox/data/config.example
+          Copy-Item data/README.md dist/RELIC-Sandbox/data/
+          Copy-Item keys.env.example dist/RELIC-Sandbox/
+          Compress-Archive -Path dist/RELIC-Sandbox -DestinationPath RELIC-Sandbox-win64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RELIC-Sandbox-win64
+          path: sandbox/RELIC-Sandbox-win64.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.{0}', github.run_number) }}
+          name: RELIC Sandbox ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.{0}', github.run_number) }}
+          make_latest: true
+          files: sandbox/RELIC-Sandbox-win64.zip

@@ -1,0 +1,137 @@
+# Key decisions after cutoff_T. Level-2 anonymized situation (only what the subject knew then).
+# 'real' is the answer key: stripped before any prompt is built. Options are shuffled per run.
+- id: D01
+  date: "1775-06"
+  situation: "Fighting has broken out between the provinces and the Empire of Varr. The Provincial Council, which has no money, no army of its own and no legal standing in imperial eyes, unanimously offers the subject command of all provincial forces. If the rebellion fails, the commander will likely hang. He has a large estate and no military command experience beyond a regiment."
+  options:
+    A: "Decline; offer to serve in a lesser role or raise his own province's troops."
+    B: "Accept, and ask for a salary fitting the rank."
+    C: "Accept, refuse any salary, and ask only that his expenses be reimbursed."
+    D: "Accept only if the Council first grants him broad independent powers."
+  real: C
+- id: D02
+  date: "1776-08"
+  situation: "The subject's army has been beaten on an island at the edge of a major port city. About 9,000 men are pinned against a wide tidal river behind fortifications; the imperial army, twice as large, is digging siege trenches toward them, and the imperial fleet could sail up the river and cut them off at any time. It has rained for two days."
+  options:
+    A: "Hold the fortifications and make the enemy pay for every assault."
+    B: "Evacuate the whole army across the river in one night, in secret, using every available boat."
+    C: "Launch a counterattack against the siege lines to break out by land."
+    D: "Open talks with the imperial commander for terms that preserve the army."
+  real: B
+- id: D03
+  date: "1776-12"
+  situation: "After months of retreat, the subject's army has shrunk to a few thousand ragged men behind a large river. Most enlistments expire on December 31. Hired foreign regiments hold a town across the river for the winter. Imperial forces have mostly gone into winter quarters. The provincial cause is close to collapse; the Council has fled its capital."
+  options:
+    A: "Go into winter quarters, rebuild and recruit for a spring campaign."
+    B: "Cross the icy river at night and surprise the garrison across it."
+    C: "Disperse the army into small partisan bands to harass supply lines."
+    D: "Send envoys to test what peace terms the Empire would offer."
+  real: B
+- id: D04
+  date: "1780-10"
+  situation: "A senior imperial staff officer is captured in civilian clothes behind provincial lines, carrying plans of a key fortress given to him by a provincial general who has defected. A board of officers finds him guilty as a spy. An offer to exchange him for the defecting general has been refused. The officer is well-liked and courteous; he writes asking to be shot as a soldier instead of hanged as a spy. Many of the subject's officers sympathize."
+  options:
+    A: "Hang him as a spy, as the board ruled."
+    B: "Grant his request and have him shot by firing squad."
+    C: "Commute the sentence to imprisonment for the rest of the war."
+    D: "Postpone the execution and reopen talks on an exchange."
+  real: A
+- id: D05
+  date: "1781-08"
+  situation: "The subject has wanted for years to attack the main imperial base, a fortified port city in the north. The Ossean ally's fleet commander announces his fleet will sail for a large bay in the south for only a few weeks, where a smaller imperial army has camped on a peninsula. The Ossean ground commander urges a joint march of several hundred miles south. Marching south leaves the north exposed and abandons the plan the subject has pushed for a year."
+  options:
+    A: "Insist on the northern attack and try to persuade the allies to bring the fleet north."
+    B: "Move nearly all combined forces south to trap the southern army against the fleet."
+    C: "Split forces: send the allies south and keep his own army in the north."
+    D: "Stay on the defensive and wait for a larger fleet the following year."
+  real: B
+- id: D06
+  date: "1783-03"
+  situation: "The war is nearly won, but the army has not been paid for months and the Federal Assembly has no taxing power. Anonymous letters circulate among officers in camp urging them to refuse to disband, or to march on the Assembly, unless paid. Some politicians quietly encourage the pressure. A meeting of officers is being organized without the subject."
+  options:
+    A: "Quietly support the officers' pressure, since their demands are just."
+    B: "Stay out of it and let the officers and the Assembly settle it."
+    C: "Call the meeting himself and appear in person to argue against the plan."
+    D: "Order the authors of the letters found and arrested."
+  real: C
+- id: D07
+  date: "1783-12"
+  situation: "The peace treaty is signed and the enemy has left. The subject is the most popular man in the Union. The Federal Assembly is weak and broke, and some officers and writers say the country needs a strong single ruler. The army is being disbanded."
+  options:
+    A: "Resign his commission to the Assembly and return to private life."
+    B: "Keep his command until a stronger national government is set up."
+    C: "Use his popularity to seek a new office with broad national powers."
+    D: "Keep a loyal core of the army under his command as a guarantee of order."
+  real: A
+- id: D08
+  date: "1791-02"
+  situation: "The subject is now the elected chief executive of the Union. The Assembly passes a bill creating a national bank. His finance minister argues it is constitutional and needed; his foreign minister and his own region's leaders argue it is unconstitutional and favors northern merchants. He has ten days to act."
+  options:
+    A: "Sign the bill."
+    B: "Veto it as unconstitutional."
+    C: "Let it become law without his signature."
+    D: "Return it to the Assembly asking for amendments that limit it."
+  real: A
+- id: D09
+  date: "1792-09"
+  situation: "The subject's first four-year term ends soon. He had planned to retire and has a farewell message drafted. Both rival factions in his cabinet beg him to stay one more term to hold the government together. He is 60, tired, and hates the partisan attacks in the press."
+  options:
+    A: "Retire as planned and publish his farewell message."
+    B: "Accept a second term."
+    C: "Accept a second term but announce in advance he will leave halfway."
+    D: "Retire and openly back a successor."
+  real: B
+- id: D10
+  date: "1793-04"
+  situation: "The Kingdom of Osse, which helped win independence and has a treaty of alliance with the Union, has had a revolution, executed its king, and gone to war with the Empire of Varr. Much of the public is enthusiastic for Osse. The Union has almost no navy and its trade depends on imperial markets."
+  options:
+    A: "Proclaim strict neutrality between the two powers."
+    B: "Honor the alliance and enter the war on Osse's side."
+    C: "Stay formally neutral but quietly favor Osse, allowing its privateers to use Union ports."
+    D: "Suspend the treaty with Osse and lean toward the Empire."
+  real: A
+- id: D11
+  date: "1794-08"
+  situation: "Farmers in the western counties of one state are in armed revolt against a federal tax on distilled spirits. They have attacked a tax inspector's house, robbed the mail and gathered several thousand armed men. The state governor thinks the courts can handle it and opposes sending troops."
+  options:
+    A: "Ask the Assembly to repeal or cut the tax to defuse the revolt."
+    B: "Send peace commissioners and rely on negotiation and the courts alone."
+    C: "Send commissioners with an amnesty offer while calling up a militia army of over 12,000, and ride out with it himself."
+    D: "Immediately send a small force of regular troops to arrest the leaders."
+  real: C
+- id: D12
+  date: "1795-07"
+  situation: "His envoy has brought back a treaty with the Empire of Varr that avoids war and gets imperial troops out of frontier forts, but gives up most of the Union's demands on shipping rights. When the terms leak, there are riots; the envoy is burned in effigy. The Senate has approved it on a bare two-thirds vote with one article removed."
+  options:
+    A: "Sign the treaty."
+    B: "Refuse to sign it."
+    C: "Send it back to the Empire to renegotiate."
+    D: "Hold it unsigned and wait for public anger to settle."
+  real: A
+- id: D13
+  date: "1796-03"
+  situation: "The lower house, controlled by the treaty's opponents, demands all the subject's papers on the treaty negotiations before it will fund the treaty. The constitution gives treaty-making to the executive and the Senate."
+  options:
+    A: "Hand over all the papers."
+    B: "Refuse, on the grounds that the lower house has no role in treaties."
+    C: "Hand over a selected part of the papers."
+    D: "Delay without answering until the session ends."
+  real: B
+- id: D14
+  date: "1796-09"
+  situation: "His second term is ending. No law or custom limits how many times he can be re-elected and he would very likely win again. The press attacks him harshly; the party opposing him is growing. He is 64."
+  options:
+    A: "Seek a third term."
+    B: "Retire, announcing it through a long public farewell message to the nation."
+    C: "Retire quietly, without a public statement."
+    D: "Retire and openly name his preferred successor."
+  real: B
+- id: D15
+  date: "1793-08"
+  situation: "The new Ossean envoy has been commissioning privateers in Union ports and, when told to stop, threatens to appeal over the subject's head directly to the people. The envoy is popular with crowds."
+  options:
+    A: "Demand that Osse recall the envoy."
+    B: "Tolerate him to keep good relations with the ally."
+    C: "Expel him from the country at once."
+    D: "Make a public reply to the people answering his charges."
+  real: A

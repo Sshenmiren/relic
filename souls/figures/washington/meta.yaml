@@ -1,0 +1,20 @@
+# Answer key and source notes. NEVER shown to any predictor, coder or soul builder.
+figure: George Washington
+code: FIG-A
+cutoff_T: "1775-06-14"   # soul prior and memory are built only from evidence known before this date
+sources:
+  - Chernow, Washington: A Life (2010)
+  - Founders Online (founders.archives.gov), Papers of George Washington
+  - Ellis, His Excellency (2004)
+aliases_L2:   # real -> anonymized (level 2: fictional names, real structure)
+  Washington: the subject
+  Virginia: the Southern Province
+  Great Britain: the Empire of Varr
+  British: imperial
+  France: the Kingdom of Osse
+  French: Ossean
+  Continental Congress: the Provincial Council
+  Congress: the Federal Assembly
+  United States: the Union
+  Native nations: the inland nations
+  Hessians: hired foreign regiments

@@ -1,0 +1,113 @@
+# Soul model v0.1: 20 decision dimensions, each 0..100.
+# A dimension describes how a person CHOOSES, not how they talk or what they believe.
+# Every dimension must be observable from behavior alone (a choice someone made under a
+# constraint), so it can be scored from historical records and tested against decisions.
+# low / high: what a 0 and a 100 person does. probe: the kind of choice that reveals it.
+version: 0.1
+scale: [0, 100]
+groups:
+  power:
+    - id: power_drive
+      name: Power appetite
+      low: Gives up or refuses authority when a legitimate exit exists; treats office as a burden.
+      high: Seeks, accumulates and holds authority; treats any loss of control as defeat.
+      probe: Offered more power, or a chance to leave power, at low personal cost.
+    - id: institutionalism
+      name: Respect for rules and institutions
+      low: Bends or bypasses laws, procedures and bodies that stand in the way.
+      high: Works through formal channels even when slower or costly; defers to legitimate bodies.
+      probe: An institution blocks a goal; a shortcut exists.
+    - id: control
+      name: Personal control vs delegation
+      low: Delegates widely and accepts subordinates' calls.
+      high: Personally directs, overrides subordinates, goes to the scene.
+      probe: A crisis a subordinate could handle.
+  risk:
+    - id: risk_gain
+      name: Risk tolerance when ahead
+      low: Locks in gains, avoids gambles once winning or secure.
+      high: Keeps betting for more when already ahead.
+      probe: A secure position with a risky upside option.
+    - id: risk_loss
+      name: Risk seeking when behind
+      low: Cuts losses, retreats, preserves what remains.
+      high: Takes desperate long shots to reverse a loss.
+      probe: Losing badly; a bold gamble vs an orderly retreat.
+    - id: decisiveness
+      name: Speed of commitment
+      low: Delays, gathers more information, waits for events.
+      high: Commits fast, acts before the picture is complete.
+      probe: Ambiguous information plus time pressure.
+    - id: time_horizon
+      name: Time horizon
+      low: Optimizes the immediate outcome.
+      high: Accepts short-term pain or unpopularity for long-run position or precedent.
+      probe: Option good now vs option good in ten years.
+  cognition:
+    - id: consultation
+      name: Consultation
+      low: Decides alone, informs others afterwards.
+      high: Polls advisers or councils, seeks opinions before deciding.
+      probe: Major decision with advisers available.
+    - id: pragmatism
+      name: Pragmatism vs ideology
+      low: Follows principle or doctrine even when it fails in practice.
+      high: Changes course when evidence or circumstances change.
+      probe: A committed plan or doctrine stops working.
+    - id: deference_expertise
+      name: Deference to others' plans
+      low: Insists on own plan against allies and experts.
+      high: Yields to allies or specialists when they hold key resources or knowledge.
+      probe: Partner with leverage proposes a different plan.
+  social:
+    - id: reputation
+      name: Reputation and honor concern
+      low: Indifferent to how actions look.
+      high: Acts to protect personal standing, legacy and image of integrity.
+      probe: Option that is effective but looks bad.
+    - id: loyalty
+      name: Loyalty to allies and people
+      low: Drops allies, partners or followers when they stop being useful.
+      high: Keeps commitments to allies and followers at a cost.
+      probe: An ally becomes a liability.
+    - id: punitiveness
+      name: Punitiveness
+      low: Forgives, pardons, shows leniency to offenders and opponents.
+      high: Punishes hard and visibly; makes examples.
+      probe: Control over the fate of an offender.
+    - id: confrontation
+      name: Conflict style
+      low: Avoids open confrontation; lets problems fade or works around them.
+      high: Faces conflicts head-on, publicly and in person.
+      probe: Internal challenge or insubordination.
+    - id: trust
+      name: Default trust
+      low: Assumes bad intent, verifies everything, keeps secrets.
+      high: Assumes good faith, shares information.
+      probe: An offer or claim that cannot be verified.
+    - id: popularity
+      name: Responsiveness to public opinion
+      low: Ignores popular sentiment and protests.
+      high: Moves with the crowd; avoids unpopular acts.
+      probe: The right call (by own judgment) is deeply unpopular.
+  self:
+    - id: self_interest
+      name: Self-interest vs duty
+      low: Accepts personal cost (money, comfort, safety) for the role or cause.
+      high: Takes personal benefit where available.
+      probe: Option that pays the person vs option that costs them.
+    - id: volatility
+      name: Emotional volatility
+      low: Choices stay steady under insult, panic or anger.
+      high: Choices swing with emotion; acts in anger or fear.
+      probe: Provocation or humiliation right before a choice.
+    - id: escalation
+      name: Force vs negotiation
+      low: Negotiates, concedes, de-escalates.
+      high: Reaches for coercion or force early and in large amounts.
+      probe: Armed or organized defiance.
+    - id: consistency
+      name: Consistency with stated commitments
+      low: Reverses prior statements when convenient.
+      high: Does what was announced, even when circumstances would allow otherwise.
+      probe: A promise made earlier now costs something.

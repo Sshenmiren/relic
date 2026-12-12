@@ -1,0 +1,56 @@
+{
+  "persons": {
+    "P": {
+      "label": "me",
+      "tz": "America/Los_Angeles",
+      "tz_periods": [
+        {
+          "from": "2026-04-01",
+          "to": "2026-07-28",
+          "tz": "Asia/Hong_Kong",
+          "evidence": "这段时间人在香港"
+        }
+      ]
+    },
+    "H": {
+      "label": "her",
+      "tz": "Asia/Hong_Kong"
+    }
+  },
+  "owner_is": "P",
+  "aliases": [
+    {
+      "platform": "wechat",
+      "raw": "wxid_你的微信id",
+      "person": "P",
+      "evidence": "导出文件的主人"
+    },
+    {
+      "platform": "wechat",
+      "raw": "wxid_对方微信id",
+      "person": "H",
+      "evidence": "对方"
+    },
+    {
+      "platform": "instagram",
+      "raw": "你的ig用户名",
+      "person": "P",
+      "evidence": "IG 导出主人"
+    }
+  ],
+  "suspect_gap_days": 7,
+  "coverage_gaps": [
+    {
+      "from": "2026-08-25T07:41",
+      "to": "2026-08-29T08:46",
+      "evidence": "这段没导出"
+    }
+  ],
+  "confirmed_real_silence": [
+    {
+      "from": "2026-04-05",
+      "to": "2026-06-06",
+      "evidence": "确实没联系"
+    }
+  ]
+}

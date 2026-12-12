@@ -1,0 +1,29 @@
+# Soul model v0.2: 18 broad bipolar traits, each in [-1, 1].
+# Name = the +1 pole. -1 = the opposite pole. 0 = no lean.
+# Kept deliberately coarse (one word each) so a figure cannot be over-fitted with
+# hyper-specific dimensions. Each trait must still show up in a CHOICE (probe), not in tone.
+version: 0.2
+scale: [-1, 1]
+groups:
+  drive:
+    - {id: ambition,  zh: 进取, name: Ambition,     low: "Content with what they have; gives up power or position easily.", high: "Seeks more power, rank and gain; hates giving any up.", probe: "Offered more power, or a chance to step down."}
+    - {id: confidence,zh: 自信, name: Confidence,   low: "Doubts own judgment; looks for reassurance or cover.", high: "Trusts own judgment over everyone's, acts on it alone.", probe: "Own view against a room of advisers."}
+    - {id: risk,      zh: 冒险, name: Risk-taking,  low: "Takes the safe option, preserves what remains.", high: "Takes long shots and gambles, even when ahead.", probe: "Sure modest outcome vs risky big one."}
+    - {id: decisive,  zh: 果断, name: Decisiveness, low: "Waits, delays, gathers more information.", high: "Commits fast before the picture is complete.", probe: "Ambiguity plus time pressure."}
+    - {id: farsight,  zh: 远见, name: Long horizon, low: "Optimizes the immediate outcome.", high: "Accepts pain now for position or precedent later.", probe: "Good-now vs good-in-ten-years."}
+  social:
+    - {id: extravert, zh: 外向, name: Extraversion, low: "Works through private channels, few people, letters.", high: "Acts in public and in person; rallies crowds and rooms.", probe: "Handle it quietly vs go out and face people."}
+    - {id: control,   zh: 独断, name: Control,      low: "Delegates, consults, lets others decide.", high: "Decides alone and takes personal charge.", probe: "A crisis a subordinate could handle."}
+    - {id: loyalty,   zh: 忠诚, name: Loyalty,      low: "Drops allies and followers once they stop being useful.", high: "Stands by allies and followers at a cost.", probe: "An ally becomes a liability."}
+    - {id: trust,     zh: 信任, name: Trust,        low: "Assumes bad intent; verifies, keeps secrets.", high: "Assumes good faith; shares information.", probe: "An unverifiable offer."}
+    - {id: populist,  zh: 从众, name: Crowd-following, low: "Ignores public opinion; does the unpopular thing.", high: "Moves with public opinion; avoids unpopular acts.", probe: "The right call is deeply unpopular."}
+    - {id: face,      zh: 好名, name: Image concern, low: "Indifferent to how it looks.", high: "Protects reputation, legacy, look of integrity.", probe: "Effective but bad-looking option."}
+  conduct:
+    - {id: rules,     zh: 守规, name: Rule-bound,   low: "Bends or bypasses laws and institutions in the way.", high: "Works through formal channels even at a cost.", probe: "An institution blocks a goal; a shortcut exists."}
+    - {id: pragmatic, zh: 务实, name: Pragmatism,   low: "Sticks to doctrine or plan even when failing.", high: "Changes course when facts change; yields to better plans.", probe: "A committed plan stops working."}
+    - {id: selfish,   zh: 利己, name: Self-interest, low: "Pays personal costs for the role or cause.", high: "Takes personal benefit where available.", probe: "Option that pays them vs costs them."}
+    - {id: keepword,  zh: 守诺, name: Keeps word,   low: "Reverses prior statements when convenient.", high: "Does what was announced even when it costs.", probe: "An earlier promise now costs something."}
+  temper:
+    - {id: calm,      zh: 冷静, name: Calm,         low: "Choices swing with anger, fear, insult.", high: "Choices stay steady under provocation and panic.", probe: "Humiliation right before a choice."}
+    - {id: harsh,     zh: 严厉, name: Harshness,    low: "Lenient; forgives and pardons.", high: "Punishes hard and visibly; makes examples.", probe: "Fate of an offender."}
+    - {id: hardline,  zh: 强硬, name: Hardline,     low: "Negotiates, concedes, avoids open fights.", high: "Confronts head-on; reaches for coercion early.", probe: "Organized defiance."}

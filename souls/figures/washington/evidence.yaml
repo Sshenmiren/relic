@@ -1,0 +1,47 @@
+# Pre-T evidence cards (known_at < cutoff_T). Level-2 anonymized. Behavior only: what was done,
+# under what constraint. No adjectives about character; the soul builder infers those.
+- id: E01
+  date: "1753-10"
+  text: "At 21, volunteers to carry the province governor's ultimatum hundreds of miles through winter wilderness to a rival power's fort. Pushes on after his guide quits; nearly drowns crossing an icy river; is shot at by a hostile scout. Delivers the message and returns with a written report, which he publishes."
+- id: E02
+  date: "1754-05"
+  text: "Commanding a small provincial force on the frontier, he leads a dawn attack on a small rival patrol camped nearby, without a declared war. The rival commander is killed; the rival power calls it the assassination of an envoy."
+- id: E03
+  date: "1754-07"
+  text: "Builds a small stockade in a low meadow; heavily outnumbered, he holds a day in rain, then signs a surrender written in a language he cannot read that admits the earlier 'assassination'. Later says it was mistranslated."
+- id: E04
+  date: "1754-10"
+  text: "When the province reorganizes its troops so provincial officers rank below any imperial officer, he resigns his commission rather than accept the demotion."
+- id: E05
+  date: "1755-07"
+  text: "Joins an imperial general's expedition as an unpaid volunteer aide to learn regular warfare. In the rout, with the general mortally wounded, he rides through fire (two horses shot under him, four bullets through his coat) and organizes the retreat."
+- id: E06
+  date: "1755-1758"
+  text: "Commands the province's frontier regiment. Writes a stream of complaints to the governor about pay, supplies and militia. Enforces discipline with floggings and builds a tall gallows; hangs two deserters as an example. Travels hundreds of miles to petition the imperial commander-in-chief for a regular commission; is refused."
+- id: E07
+  date: "1758"
+  text: "On a later imperial expedition, argues hard for using an existing road instead of cutting a new one; overruled, he complies. After the objective falls, resigns his command and goes home."
+- id: E08
+  date: "1755-1758"
+  text: "Loses a first run for the province legislature. Wins on the second try after paying for large amounts of liquor for voters on election day."
+- id: E09
+  date: "1759-1766"
+  text: "Marries a wealthy widow and runs a large plantation with meticulous ledgers. When the export crop keeps losing money and debts to overseas merchants grow, he switches the plantation to grain and adds a mill and fishery."
+- id: E10
+  date: "1763-1773"
+  text: "Pursues frontier land aggressively: sends surveyors ahead, buys up veterans' land claims cheaply, secures the best tracts for himself under a war bounty scheme, which some veterans resent."
+- id: E11
+  date: "1766"
+  text: "Sells an enslaved man he calls a rogue and runaway to a sugar island, a known death sentence, as punishment and to recover value."
+- id: E12
+  date: "1769"
+  text: "Introduces in the legislature a pact not to import goods from the Empire, drafted by a neighbor, as a peaceful pressure tactic. Signs and keeps to it himself."
+- id: E13
+  date: "1774"
+  text: "Chairs the county meeting that adopts sharp resolutions against imperial policy. Reported as saying he would raise a thousand men at his own expense to relieve the besieged northern port. Elected delegate to the Provincial Council, where he rarely speaks in debate."
+- id: E14
+  date: "1775-05"
+  text: "Attends the second session of the Provincial Council, after fighting has broken out in the north, wearing his old provincial military uniform. Serves on committees for arms and defense."
+- id: E15
+  date: "1747-1750"
+  text: "As a teenager copies out a list of 110 rules of civility and decent behavior. Known in adulthood for controlled manners, rare but violent bursts of temper, and careful attention to dress and appearance."

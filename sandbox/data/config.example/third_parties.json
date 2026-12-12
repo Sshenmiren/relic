@@ -1,0 +1,17 @@
+{
+  "persons": {
+    "LAOLI": {
+      "label": "老李",
+      "aliases": [
+        "老李",
+        "laoli"
+      ],
+      "evidence": "用户确认",
+      "confirmed": 1,
+      "role": "共同朋友"
+    }
+  },
+  "owner_aliases": [
+    "你的外号"
+  ]
+}
